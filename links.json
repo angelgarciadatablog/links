@@ -25,6 +25,7 @@
       { "slug": "claude-code", "nombre": "Claude Code" },
       { "slug": "git", "nombre": "Git" },
       { "slug": "google-cloud", "nombre": "Google Cloud" },
+      { "slug": "herramientas", "nombre": "Herramientas" },
       { "slug": "hojas-de-calculo", "nombre": "Hojas de cálculo" },
       { "slug": "linux", "nombre": "Linux" },
       { "slug": "portafolio-web", "nombre": "Portafolio web" },
