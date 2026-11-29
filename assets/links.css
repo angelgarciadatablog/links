@@ -1,29 +1,24 @@
-/* Paleta heredada de web-angelgarciadatablog/assets/styles.css.
-   Si allá cambia el acento, cambiarlo también aquí (son repos distintos). */
+/* Estilo terminal (2026-11-28): foto de fondo + ventana de vidrio
+   semitransparente, copiado del diseño de proyecto-repos-angelgarciadatablog.
+   Si allá cambia la paleta o la foto, cambiarlo también aquí (son repos
+   distintos). */
 :root {
-  --color-fondo: #0f0f0f;
-  --color-superficie: #1a1a1a;
-  --color-borde: #2a2a2a;
-  --color-texto: #e8e8e8;
-  --color-texto-suave: #888888;
-  --color-texto-cuerpo: #b5b5b5;
-  --color-acento: #2563eb;
-  --color-whatsapp: #25d366;
-  --fuente: 'Inter', Arial, sans-serif;
+  --texto: #f3e9e6;
+  --suave: #c9b4ae;
+  --tenue: #8f7a75;
+  --resaltado: #7ee2a8;
+  --acento: #ff8f7a;
+  --whatsapp: #25d366;
+  --vidrio: rgba(10, 6, 7, .78);
+  --borde: rgba(255, 255, 255, .12);
+  --mono: ui-monospace, "SF Mono", Menlo, "Ubuntu Mono", "DejaVu Sans Mono", monospace;
 
-  /* Medidas del botón. Elegidas probando en iPhone (2026-07-28):
-     la proporción y la forma pesan más que el color para que algo
-     se lea como botón y no como fila de lista. */
-  --ancho: 480px;
-  --boton-padding-y: 18px;
-  --boton-radio: 28px;
-  --boton-gap: 11px;
+  /* La foto sale del repo `imagenes`, publicado en la misma web.
+     Sin ella queda el degradado de debajo. */
+  --foto: url("https://www.angelgarciadatablog.com/imagenes/pexels/pexels-eduraw-20775599.jpg");
+  --fondo-reserva: linear-gradient(#7a3a3a, #2a1416);
 
-  /* Piel del botón */
-  --color-boton: #1f1f1f;
-  --color-boton-borde: #3a3a3a;
-  --color-boton-hover: #252525;
-  --color-boton-activo: #262626;
+  --ancho: 520px;
 }
 
 * {
@@ -32,57 +27,107 @@
   box-sizing: border-box;
 }
 
+html {
+  background: #2a1416;
+}
+
 body {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  font-family: var(--fuente);
-  font-size: 16px;
-  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 5vh 16px;
+  color: var(--texto);
+  font: 14px/1.5 var(--mono);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Halo azul suave detrás del perfil. Decorativo, no interfiere con el scroll. */
+/* La foto va en una capa fija aparte y no con background-attachment: fixed,
+   porque iOS Safari ignora ese valor y la estira a todo el alto de la página. */
 body::before {
   content: "";
   position: fixed;
-  top: -220px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 620px;
-  height: 620px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.16) 0%, transparent 68%);
-  pointer-events: none;
-  z-index: 0;
+  inset: 0;
+  z-index: -1;
+  background: var(--foto) center / cover no-repeat, var(--fondo-reserva);
 }
 
-.links-page {
-  position: relative;
-  z-index: 1;
+/* ── Ventana tipo terminal ─────────────────────────────────────── */
+.terminal {
   max-width: var(--ancho);
   margin: 0 auto;
-  padding: 22px 20px 44px;
+  background: var(--vidrio);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+  overflow: hidden;
 }
 
-/* PERFIL */
-.perfil {
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, .05);
+  border-bottom: 1px solid var(--borde);
+  color: var(--suave);
+  font-size: 12px;
+}
+
+.barra i {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .18);
+}
+
+/* El margen derecho compensa los tres puntos para que el texto quede centrado. */
+.barra span {
+  flex: 1;
+  min-width: 0;
   text-align: center;
-  margin-bottom: 24px;
+  margin-right: 52px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contenido {
+  padding: 18px 20px 22px;
+}
+
+.comando {
+  color: var(--suave);
+  overflow-wrap: anywhere;
+}
+
+.comando b {
+  color: var(--resaltado);
+  font-weight: 600;
+}
+
+/* ── Perfil ────────────────────────────────────────────────────── */
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0 6px;
 }
 
 .perfil-avatar {
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 9px;
-  border-radius: 50%;
-  border: 2px solid var(--color-borde);
-  background-color: var(--color-superficie);
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  background: rgba(255, 255, 255, .07);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32px;
+  font-size: 22px;
   font-weight: 600;
-  letter-spacing: 1px;
-  color: var(--color-texto-suave);
+  color: var(--suave);
   overflow: hidden;
 }
 
@@ -94,128 +139,169 @@ body::before {
 }
 
 .perfil-nombre {
-  font-size: 26px;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.3px;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .perfil-tagline {
-  margin-top: 7px;
-  font-size: 15px;
-  color: var(--color-texto-cuerpo);
-  max-width: 420px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* SECCIONES */
-.secciones {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.seccion-titulo {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: var(--color-texto-suave);
-  margin-bottom: 9px;
-  padding-left: 2px;
-}
-
-.seccion-descripcion {
-  font-size: 13.5px;
-  color: var(--color-texto-cuerpo);
-  margin-top: -5px;
-  margin-bottom: 9px;
-  padding-left: 2px;
-}
-
-/* Desde 2026-10-08 ningún bloque lleva marco ni título en color de acento:
-   todos se leen igual que "Dónde encontrarme". La bandera titulo_acento
-   sigue funcionando por si un bloque vuelve a necesitarla. */
-.seccion--titulo-acento .seccion-titulo {
-  color: var(--color-acento);
+  margin-top: 2px;
   font-size: 13px;
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 600;
+  color: var(--tenue);
 }
 
-/* BOTONES */
-.lista-botones {
-  display: flex;
-  flex-direction: column;
-  gap: var(--boton-gap);
+/* ── Video ─────────────────────────────────────────────────────── */
+.video {
+  margin-bottom: 18px;
 }
 
-/* ── Botón ─────────────────────────────────────────────────────────
-   La mayoría del tráfico es móvil, donde NO hay hover: el botón tiene
-   que leerse como pulsable estando quieto. La sombra dura de abajo
-   simula el canto; al presionar, la tarjeta baja justo esa altura y el
-   canto desaparece, así que el dedo lo hunde de verdad. Ese :active es
-   el único feedback real que existe en un teléfono. */
-.boton {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: var(--boton-padding-y) 18px;
-  background-color: var(--color-boton);
-  border: 1px solid var(--color-boton-borde);
-  border-radius: var(--boton-radio);
-  box-shadow: 0 3px 0 #000000, 0 5px 14px rgba(0, 0, 0, 0.45);
-  color: var(--color-texto);
-  text-decoration: none;
+.video-marco {
+  margin-top: 10px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  overflow: hidden;
+  background: #000;
+}
+
+.video-marco iframe,
+.video-fachada {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-fachada {
+  position: relative;
+  padding: 0;
+  background: none;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease,
-              transform 0.08s ease, box-shadow 0.08s ease;
 }
 
-.boton:active {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 #000000, 0 1px 4px rgba(0, 0, 0, 0.4);
-  background-color: var(--color-boton-activo);
+.video-fachada img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.boton:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 2px;
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 45px;
+  transform: translate(-50%, -50%);
+  transition: transform .15s;
 }
 
-/* Aislado: en móvil el :hover puede quedarse "pegado" tras un toque. */
+.video-play svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.video-fachada:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: -2px;
+}
+
 @media (hover: hover) {
-  .boton:hover {
-    background-color: var(--color-boton-hover);
-    border-color: #4a4a4a;
+  .video-fachada:hover .video-play {
+    transform: translate(-50%, -50%) scale(1.08);
   }
 }
 
-/* Destacado: la tarjeta es idéntica al resto — fondo, borde y hover sin
-   cambios. La única señal es el icono en color de acento (regla mas abajo).
-   Se probaron fondo y borde azules y competian con la lista en vez de
-   guiar la mirada. */
+/* ── Secciones ─────────────────────────────────────────────────── */
+.secciones {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* Cada título se lee como un comando: "❯ dónde encontrarme" */
+.seccion-titulo {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: lowercase;
+  margin-bottom: 10px;
+}
+
+.seccion-titulo::before {
+  content: "❯ ";
+  color: var(--acento);
+}
+
+.seccion-descripcion {
+  font-size: 13px;
+  color: var(--tenue);
+  margin: -4px 0 10px;
+}
+
+.seccion--titulo-acento .seccion-titulo {
+  color: var(--acento);
+}
+
+/* ── Botones ───────────────────────────────────────────────────── */
+.lista-botones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* En móvil no hay hover: el botón tiene que leerse como pulsable estando
+   quieto (fondo y borde visibles) y responder al toque con :active. */
+.boton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .08);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s, border-color .15s, transform .08s;
+}
+
+.boton:active {
+  transform: scale(.985);
+  background: rgba(255, 255, 255, .12);
+}
+
+.boton:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .boton:hover {
+    background: rgba(255, 255, 255, .10);
+    border-color: var(--borde);
+  }
+}
 
 .boton-icono {
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  color: var(--color-texto-suave);
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .07);
+  color: var(--suave);
 }
 
 .boton.destacado .boton-icono {
-  color: var(--color-acento);
+  color: var(--resaltado);
 }
 
-/* El icono de WhatsApp va en su verde de marca: los botones de asesoría
-   son todos del mismo tipo y el gris los dejaba indistinguibles del resto
-   de la lista. Se declara tambien bajo .destacado para que un boton de
-   WhatsApp marcado como destacado no vuelva al azul de acento. */
 .boton-icono--whatsapp,
 .boton.destacado .boton-icono--whatsapp {
-  color: var(--color-whatsapp);
+  color: var(--whatsapp);
 }
 
 .boton-icono svg {
@@ -224,8 +310,6 @@ body::before {
   display: block;
 }
 
-/* Título y subtítulo son <span> (en línea): sin esto se pintan
-   pegados en la misma fila en vez de apilarse. */
 .boton-texto {
   flex: 1;
   min-width: 0;
@@ -234,44 +318,43 @@ body::before {
 }
 
 .boton-titulo {
-  font-size: 15.5px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.35;
 }
 
-/* Etiqueta de texto junto al título, sin píldora ni fondo. */
 .boton-etiqueta {
   margin-left: 5px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  color: var(--color-texto-suave);
+  color: var(--tenue);
 }
 
-/* Azul claro y no el --color-acento: sobre el gris del botón el azul
-   oscuro se lee mal en un texto tan pequeño. */
 .boton-etiqueta--resaltada {
-  color: #60a5fa;
-  font-weight: 700;
+  color: var(--resaltado);
 }
 
 .boton-subtitulo {
-  font-size: 13px;
-  color: var(--color-texto-suave);
+  font-size: 12px;
+  color: var(--tenue);
   line-height: 1.4;
-  margin-top: 2px;
+  margin-top: 1px;
+  overflow-wrap: anywhere;
 }
 
 .boton-flecha {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  color: #4a4a4a;
-  transition: transform 0.18s ease, color 0.18s ease;
+  width: 14px;
+  height: 14px;
+  color: var(--tenue);
+  transition: transform .18s, color .18s;
 }
 
-.boton:hover .boton-flecha {
-  color: var(--color-texto-suave);
-  transform: translateX(3px);
+@media (hover: hover) {
+  .boton:hover .boton-flecha {
+    color: var(--acento);
+    transform: translateX(3px);
+  }
 }
 
 .boton-flecha svg {
@@ -280,59 +363,186 @@ body::before {
   display: block;
 }
 
-/* PIE */
+/* ── Cuadros en una fila (elegidos 2026-11-28) ────────────────────
+   Todos los links en una sola fila de cuadros, como un dock: icono y
+   debajo el nombre_corto de links.json. El título completo se oculta a
+   la vista, pero se queda para lectores de pantalla y aparece al pasar
+   el cursor (atributo title).
+   Estas reglas pisan las de .boton de arriba, que quedan como base. */
+.lista-botones {
+  display: grid;
+  /* Una columna por botón, sin importar cuántos haya. minmax(0, 1fr)
+     impide que el contenido ensanche una columna y saque la fila. */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+/* Icono arriba y nombre corto debajo. Sin aspect-ratio: el texto
+   necesita un poco más de alto que de ancho en el celular. */
+.boton {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 0 9px;
+}
+
+.boton-corto {
+  max-width: 100%;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--tenue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Destacado (hoy solo el blog): icono y nombre en el color de resaltado. */
+.boton.destacado .boton-corto {
+  color: var(--resaltado);
+  font-weight: 600;
+}
+
+.boton-icono {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.boton-texto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.boton-flecha {
+  display: none;
+}
+
+/* ── Categorías: etiquetas que se acomodan solas ──────────────── */
+.categorias {
+  margin-bottom: 18px;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.etiqueta {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, .05);
+  color: var(--tenue);
+  font-size: 12px;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.etiqueta:active {
+  background: rgba(255, 255, 255, .12);
+}
+
+.etiqueta:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .etiqueta:hover {
+    background: rgba(255, 255, 255, .10);
+    border-color: var(--borde);
+    color: var(--texto);
+  }
+}
+
+/* ── Pie y error ───────────────────────────────────────────────── */
 .pie {
-  margin-top: 44px;
-  text-align: center;
+  margin-top: 22px;
   font-size: 13px;
+  color: var(--suave);
+}
+
+.pie b {
+  color: var(--resaltado);
+  font-weight: 600;
 }
 
 .pie a {
-  color: var(--color-texto-suave);
+  color: var(--suave);
   text-decoration: none;
 }
 
 .pie a:hover {
-  color: var(--color-acento);
+  color: var(--acento);
+}
+
+/* Cursor parpadeante al final, como un prompt esperando. */
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--suave);
+  animation: parpadeo 1.1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0; }
 }
 
 .estado-error {
-  margin-top: 24px;
-  text-align: center;
-  font-size: 14px;
-  color: var(--color-texto-cuerpo);
+  margin-top: 18px;
+  font-size: 13px;
+  color: #ffd479;
 }
 
 .estado-error a {
-  color: var(--color-acento);
+  color: var(--acento);
 }
 
 @media (max-width: 520px) {
-  .links-page {
-    padding: 16px 16px 32px;
+  body {
+    padding: 16px 12px;
   }
 
-  .secciones {
-    gap: 20px;
+  .contenido {
+    padding: 14px 14px 18px;
   }
 
-  .perfil-avatar {
-    width: 76px;
-    height: 76px;
-    font-size: 26px;
+  /* Cada cuadro mide ~50 px: con menos separación y letra de 9 px entran
+     enteros "instagram", "whatsapp" y "linkedin". */
+  .lista-botones {
+    gap: 5px;
   }
 
-  .perfil-nombre {
-    font-size: 23px;
+  .boton-corto {
+    font-size: 9px;
+    letter-spacing: -.2px;
+  }
+}
+
+/* Android angostos (360 px): una vuelta más de ajuste para "instagram". */
+@media (max-width: 374px) {
+  .lista-botones {
+    gap: 4px;
   }
 
-  .perfil-tagline {
-    font-size: 14.5px;
-  }
-
-  .boton {
-    padding: 15px 16px;
-    gap: 12px;
+  .boton-corto {
+    font-size: 8.5px;
+    letter-spacing: -.4px;
   }
 }
 
@@ -342,7 +552,11 @@ body::before {
     transition: none;
   }
 
-  .boton:hover {
+  .boton:hover .boton-flecha {
     transform: none;
+  }
+
+  .cursor {
+    animation: none;
   }
 }

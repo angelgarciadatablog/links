@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Angel García — Links</title>
+  <title>Angel García - Datablog - Links</title>
   <meta name="description" content="Aprender datos y cloud no tiene que ser difícil — aquí lo explico todo con ejemplos reales y paso a paso." />
   <link rel="icon" type="image/png" href="./img/favicon.png" />
   <link rel="canonical" href="https://www.angelgarciadatablog.com/links/" />
@@ -13,8 +13,7 @@
   <meta property="og:description" content="Aprender datos y cloud no tiene que ser difícil — aquí lo explico todo con ejemplos reales y paso a paso." />
   <meta property="og:url" content="https://www.angelgarciadatablog.com/links/" />
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/links.css?v=2" />
+  <link rel="stylesheet" href="./assets/links.css?v=5" />
 
   <!-- Google Tag Manager -->
   <!-- OJO: este repo no pasa por publish.py. El snippet se mantiene a mano aquí. -->
@@ -31,27 +30,37 @@
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<main class="links-page">
+<main class="terminal">
+  <div class="barra"><i></i><i></i><i></i><span>Angel García - Datablog - Links</span></div>
 
-  <header class="perfil">
-    <div id="perfil-avatar" class="perfil-avatar"></div>
-    <h1 id="perfil-nombre" class="perfil-nombre"></h1>
-    <p id="perfil-tagline" class="perfil-tagline"></p>
-  </header>
+  <div class="contenido">
+    <header class="perfil">
+      <div id="perfil-avatar" class="perfil-avatar"></div>
+      <div>
+        <h1 id="perfil-nombre" class="perfil-nombre"></h1>
+        <p id="perfil-tagline" class="perfil-tagline"></p>
+      </div>
+    </header>
 
-  <div id="secciones" class="secciones"></div>
+    <section id="video" class="video" hidden></section>
 
-  <p id="estado-error" class="estado-error" hidden>
-    No se pudieron cargar los enlaces. Escríbeme por
-    <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank" rel="noopener">YouTube</a>.
-  </p>
+    <section id="categorias" class="categorias" hidden></section>
 
-  <footer class="pie">
-    <a href="https://www.angelgarciadatablog.com/" target="_blank" rel="noopener">angelgarciadatablog.com</a>
-  </footer>
+    <p class="comando"><b>angelgarciadatablog</b>:~$ cat links.json</p>
 
+    <div id="secciones" class="secciones"></div>
+
+    <p id="estado-error" class="estado-error" hidden>
+      No se pudieron cargar los enlaces. Escríbeme por
+      <a href="https://www.youtube.com/@angelgarciadatablog" target="_blank" rel="noopener">YouTube</a>.
+    </p>
+
+    <footer class="pie">
+      <b>angelgarciadatablog</b>:~$ <a href="https://www.angelgarciadatablog.com/" target="_blank" rel="noopener">open angelgarciadatablog.com</a><span class="cursor" aria-hidden="true"></span>
+    </footer>
+  </div>
 </main>
 
-<script src="./assets/links.js?v=2"></script>
+<script src="./assets/links.js?v=5"></script>
 </body>
 </html>

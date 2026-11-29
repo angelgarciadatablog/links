@@ -70,6 +70,8 @@
 
     var a = document.createElement('a');
     a.className = 'boton' + (boton.destacado ? ' destacado' : '');
+    // En los cuadros solo se ve el icono: el nombre sale al pasar el cursor.
+    a.title = boton.titulo || '';
     a.target = '_blank';
     a.rel = 'noopener';
 
@@ -79,6 +81,24 @@
        interactuar solo para esconder el numero de Googlebot. */
     a.href = esWhatsapp ? urlDelBoton(boton, contexto.usuario) : boton.url;
 
+    llenarBoton(a, boton);
+
+    a.addEventListener('click', function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'link_click',
+        link_id: boton.id,
+        link_destino: destino,
+        link_seccion: contexto.seccion,
+        link_posicion: contexto.posicion,
+        campana: contexto.campanaActiva
+      });
+    });
+
+    return a;
+  }
+
+  function llenarBoton(a, boton) {
     var icono = document.createElement('span');
     // El modificador lleva el nombre del icono para poder darle color propio
     // desde el CSS (hoy solo lo usa whatsapp; ver .boton-icono--whatsapp).
@@ -117,23 +137,17 @@
     flecha.setAttribute('aria-hidden', 'true');
     flecha.innerHTML = FLECHA;
 
+    // Nombre corto que se ve debajo del icono ("blog", "youtube"...).
+    // El título completo sigue en .boton-texto para lectores de pantalla.
+    var corto = document.createElement('span');
+    corto.className = 'boton-corto';
+    corto.setAttribute('aria-hidden', 'true');
+    corto.textContent = boton.nombre_corto || boton.titulo || '';
+
     a.appendChild(icono);
+    a.appendChild(corto);
     a.appendChild(texto);
     a.appendChild(flecha);
-
-    a.addEventListener('click', function () {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: 'link_click',
-        link_id: boton.id,
-        link_destino: destino,
-        link_seccion: contexto.seccion,
-        link_posicion: contexto.posicion,
-        campana: contexto.campanaActiva
-      });
-    });
-
-    return a;
   }
 
   /* Devuelve el <section> pintado, o null si no quedó ningún botón visible
@@ -204,12 +218,122 @@
     tagline.textContent = perfil.tagline || '';
     // Sin tagline no queda un párrafo vacío ocupando su margen
     tagline.hidden = !perfil.tagline;
-    if (perfil.nombre) document.title = perfil.nombre + ' — Links';
+    if (perfil.nombre) document.title = perfil.nombre + ' - Datablog - Links';
+  }
+
+  /* Video de YouTube arriba de los links. Al cargar la página solo se
+     pinta la miniatura (unos 100 KB); el reproductor de YouTube (~1 MB)
+     carga recién al tocar play. La mayoría entra por el celular con datos. */
+  var ICONO_PLAY = '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="rgba(10,6,7,.8)"/><path d="M27 34V14l18 10z" fill="#fff"/></svg>';
+
+  function pintarVideo(video) {
+    var id = video && video.activo !== false ? String(video.youtube_id || '') : '';
+    // Un ID de YouTube son 11 caracteres de este alfabeto; cualquier otra
+    // cosa (vacío, PENDIENTE_, una URL pegada entera) oculta el bloque.
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+
+    var seccion = document.getElementById('video');
+
+    var comando = document.createElement('p');
+    comando.className = 'comando';
+    comando.innerHTML = '<b>angelgarciadatablog</b>:~$ ';
+    comando.appendChild(document.createTextNode(video.comando || 'play video'));
+
+    var marco = document.createElement('div');
+    marco.className = 'video-marco';
+
+    var fachada = document.createElement('button');
+    fachada.type = 'button';
+    fachada.className = 'video-fachada';
+    fachada.setAttribute('aria-label', 'Reproducir el video');
+
+    var img = document.createElement('img');
+    img.alt = '';
+    img.loading = 'eager';
+    img.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+    // No todos los videos tienen miniatura en alta; si falta, la estándar.
+    img.addEventListener('error', function () {
+      if (img.src.indexOf('hqdefault') === -1) {
+        img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+      }
+    });
+
+    var play = document.createElement('span');
+    play.className = 'video-play';
+    play.innerHTML = ICONO_PLAY;
+
+    fachada.appendChild(img);
+    fachada.appendChild(play);
+
+    fachada.addEventListener('click', function () {
+      var iframe = document.createElement('iframe');
+      // youtube-nocookie: YouTube no deja cookies hasta que se reproduce.
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id
+        + '?autoplay=1&playsinline=1&rel=0';
+      iframe.title = 'Video de YouTube';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      marco.replaceChild(iframe, fachada);
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'video_play', video_id: id });
+    });
+
+    marco.appendChild(fachada);
+    seccion.appendChild(comando);
+    seccion.appendChild(marco);
+    seccion.hidden = false;
+  }
+
+  /* Categorías del blog como etiquetas, todas iguales. La lista sale
+     de links.json (todas, tengan posts o no). */
+  var URL_CATEGORIA = 'https://www.angelgarciadatablog.com/?cat=';
+
+  function pintarCategorias(config, campanaActiva) {
+    if (!config || config.activo === false) return;
+    // El slug viaja a la URL: solo se aceptan slugs limpios.
+    var lista = (config.lista || []).filter(function (c) {
+      return c && c.nombre && /^[a-z0-9-]+$/.test(c.slug || '');
+    });
+    if (lista.length === 0) return;
+
+    var seccion = document.getElementById('categorias');
+
+    var comando = document.createElement('p');
+    comando.className = 'comando';
+    comando.innerHTML = '<b>angelgarciadatablog</b>:~$ ';
+    comando.appendChild(document.createTextNode(config.comando || 'ls blog/'));
+
+    var etiquetas = document.createElement('div');
+    etiquetas.className = 'etiquetas';
+
+    lista.forEach(function (cat, i) {
+      var a = document.createElement('a');
+      a.className = 'etiqueta';
+      a.href = URL_CATEGORIA + cat.slug;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = cat.nombre;
+      a.addEventListener('click', function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'link_click',
+          link_id: 'categoria-' + cat.slug,
+          link_destino: 'web',
+          link_seccion: 'categorias',
+          link_posicion: i + 1,
+          campana: campanaActiva
+        });
+      });
+      etiquetas.appendChild(a);
+    });
+
+    seccion.appendChild(comando);
+    seccion.appendChild(etiquetas);
+    seccion.hidden = false;
   }
 
   function pintar(datos) {
-    // Interruptor temporal para comparar estilos de botón en móvil.
-    // Cuando se elija uno, se deja fijo y se borran las otras variantes.
     var orden = datos.orden_secciones || ['campana', 'personales', 'permanentes'];
 
     // Si la sección de campaña no se pinta, no hay campaña que reportar:
@@ -224,6 +348,7 @@
     };
 
     pintarPerfil(datos.perfil || {});
+    pintarVideo(datos.video);
 
     var contenedor = document.getElementById('secciones');
     var campana = hayCampana ? (datos.campanas || {})[estado.campanaActiva] : null;
@@ -238,6 +363,8 @@
       var nodo = crearSeccion(idSeccion, datosSeccion, estado);
       if (nodo) contenedor.appendChild(nodo);
     });
+
+    pintarCategorias(datos.categorias, estado.campanaActiva);
 
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({

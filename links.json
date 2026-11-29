@@ -1,12 +1,39 @@
 {
   "_comentario": "Fuente de verdad de la pagina. Editar SOLO este archivo. Ver README.md.",
-  "campana_activa": "sql",
-  "_orden_secciones_nota": "Orden 2026-10-08: curso de SQL, clases de SQL y las redes al final. Los bloques de SQL van sin titulo, sin marco y sin descripcion: lo que se ofrece lo dice el boton, con su 'etiqueta' (- Gratuito resaltado, - De pago sin resaltar). La sesion de descubrimiento gratuita (permanentes) se saco de la lista: no hay tiempo para darlas. Sacar una seccion de esta lista la oculta sin borrar sus datos.",
+  "campana_activa": "",
+  "_orden_secciones_nota": "Sacar una seccion de esta lista la oculta sin borrar sus datos (archivar). La sesion de descubrimiento gratuita (permanentes) esta archivada asi desde 2026-10-08: no hay tiempo para darlas.",
+  "_orden_secciones_nota_2": "2026-11-28: se borraron del archivo el curso de SQL (campanas.sql) y la asesoria de SQL (secciones.asesorias): esos links ya no se usan. campana_activa queda vacia.",
   "orden_secciones": [
-    "campana",
-    "asesorias",
     "personales"
   ],
+  "video": {
+    "_nota": "Video arriba de los links (prueba 2026-11-28). youtube_id = lo que va despues de v= en el link. Al abrir la pagina solo carga la miniatura; el reproductor de YouTube carga al tocar play. activo: false lo oculta.",
+    "youtube_id": "oQ1nPp7viGs",
+    "comando": "play ultimo-video",
+    "activo": true
+  },
+  "categorias": {
+    "_nota": "Todas las categorias del blog como etiquetas, en el orden de vault/datablog/00-categorias.md (fuente de verdad; si se agrega una alla, agregarla aqui). Todas se ven iguales, tengan posts o no. activo: false oculta el bloque.",
+    "comando": "ls blog/",
+    "activo": true,
+    "lista": [
+      { "slug": "apis", "nombre": "APIs" },
+      { "slug": "aws", "nombre": "AWS" },
+      { "slug": "azure", "nombre": "Azure" },
+      { "slug": "bases-de-datos", "nombre": "Bases de datos" },
+      { "slug": "bash-shell", "nombre": "Bash & Shell" },
+      { "slug": "claude-code", "nombre": "Claude Code" },
+      { "slug": "git", "nombre": "Git" },
+      { "slug": "google-analytics", "nombre": "Google Analytics" },
+      { "slug": "google-cloud", "nombre": "Google Cloud" },
+      { "slug": "hojas-de-calculo", "nombre": "Hojas de cálculo" },
+      { "slug": "portafolio-web", "nombre": "Portafolio web" },
+      { "slug": "power-bi", "nombre": "Power BI" },
+      { "slug": "python", "nombre": "Python" },
+      { "slug": "sistemas-y-redes", "nombre": "Sistemas y redes" },
+      { "slug": "sql", "nombre": "SQL" }
+    ]
+  },
   "perfil": {
     "nombre": "Ángel García",
     "tagline": "",
@@ -20,40 +47,45 @@
   },
   "secciones": {
     "personales": {
-      "titulo": "Dónde encontrarme",
+      "titulo": "",
       "descripcion": "",
       "botones": [
         {
           "id": "web-blog",
+          "nombre_corto": "blog",
           "titulo": "Mi blog",
           "subtitulo": "angelgarciadatablog.com",
           "tipo": "externo",
           "url": "https://www.angelgarciadatablog.com/",
           "icono": "web",
+          "destacado": true,
           "activo": true
         },
         {
           "id": "youtube",
+          "nombre_corto": "youtube",
           "titulo": "YouTube",
           "subtitulo": "Tutoriales completos de datos y cloud",
           "tipo": "externo",
           "url": "https://www.youtube.com/@angelgarciadatablog",
           "icono": "youtube",
-          "destacado": true,
+          "destacado": false,
           "activo": true
         },
         {
           "id": "canal-whatsapp",
+          "nombre_corto": "whatsapp",
           "titulo": "Canal de WhatsApp",
           "subtitulo": "Aviso cuando publico algo nuevo",
           "tipo": "externo",
           "url": "https://whatsapp.com/channel/0029VbD6rByCBtx6VU7IPi24",
           "icono": "canal",
-          "destacado": true,
+          "destacado": false,
           "activo": true
         },
         {
           "id": "instagram",
+          "nombre_corto": "instagram",
           "titulo": "Instagram",
           "subtitulo": "@angelgarciadatablog",
           "tipo": "externo",
@@ -63,6 +95,7 @@
         },
         {
           "id": "tiktok",
+          "nombre_corto": "tiktok",
           "titulo": "TikTok",
           "subtitulo": "@angelgarciadatablog",
           "tipo": "externo",
@@ -72,6 +105,7 @@
         },
         {
           "id": "linkedin",
+          "nombre_corto": "linkedin",
           "titulo": "LinkedIn",
           "subtitulo": "",
           "tipo": "externo",
@@ -80,50 +114,6 @@
           "activo": true
         }
       ]
-    },
-    "asesorias": {
-      "titulo": "",
-      "descripcion": "",
-      "botones": [
-        {
-          "id": "asesoria-sql-1a1",
-          "titulo": "Tú eliges los temas de SQL",
-          "subtitulo": "Desde 10 dólares",
-          "tipo": "externo",
-          "icono": "enlace",
-          "activo": true,
-          "url": "https://www.angelgarciadatablog.com/sesion-sql/",
-          "etiqueta": "- De pago"
-        },
-        {
-          "id": "asesoria-automatizacion",
-          "titulo": "Te enseño a automatizar lo que hoy haces a mano",
-          "subtitulo": "Con Claude Code, aplicado a tu trabajo",
-          "tipo": "whatsapp",
-          "mensaje": "Hola Ángel, vengo de tu página de links. Me interesa la asesoría para automatizar procesos.",
-          "icono": "whatsapp",
-          "activo": false
-        },
-        {
-          "id": "asesoria-sql",
-          "titulo": "Te enseño SQL en 4 sesiones 1 a 1",
-          "subtitulo": "En vivo, sobre tus propios datos",
-          "tipo": "whatsapp",
-          "mensaje": "Hola Ángel, vengo de tu página de links. Me interesa la asesoría de SQL de 4 sesiones.",
-          "icono": "whatsapp",
-          "activo": false
-        },
-        {
-          "id": "asesoria-portafolio",
-          "titulo": "Te ayudo a armar tu portafolio con IA",
-          "subtitulo": "Sales con tu web publicada",
-          "tipo": "whatsapp",
-          "mensaje": "Hola Ángel, vengo de tu página de links. Me interesa la asesoría para armar mi portafolio.",
-          "icono": "whatsapp",
-          "activo": false
-        }
-      ],
-      "_nota_landing": "El boton apunta a la landing de venta /sesion-sql/ desde el 2026-09-05. El lead ya no se cuenta aqui: link_destino pasa a 'web' y generate_lead lo dispara la landing, en sus dos botones de WhatsApp (link_id sesion-sql-wa-selector / -cierre)."
     },
     "permanentes": {
       "titulo": "Sesión de descubrimiento — gratis",
@@ -142,36 +132,6 @@
     }
   },
   "campanas": {
-    "sql": {
-      "nombre": "Curso de SQL",
-      "titulo": "",
-      "descripcion": "",
-      "botones": [
-        {
-          "id": "campana-sql-curso",
-          "titulo": "Curso de SQL",
-          "subtitulo": "Desde cero, con ejercicios resueltos",
-          "tipo": "externo",
-          "url": "https://www.angelgarciadatablog.com/curso-sql/",
-          "icono": "proyecto",
-          "destacado": true,
-          "activo": true,
-          "etiqueta": "- Gratuito",
-          "etiqueta_resaltada": true
-        },
-        {
-          "id": "campana-sql-acceso",
-          "titulo": "Pedir mi acceso a la base de datos",
-          "subtitulo": "PostgreSQL en la nube, sin instalar nada",
-          "tipo": "externo",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfZYE86RgobSJXgPTdlPqy_dYvPs8Sa9qGKIkZGvtrRy7yfUg/viewform",
-          "icono": "enlace",
-          "destacado": false,
-          "activo": false,
-          "_nota": "Oculto el 2026-09-05: cada bloque de arriba lleva un solo boton. El formulario sigue enlazado dentro de /curso-sql/, verificado en produccion."
-        }
-      ]
-    },
     "google-analytics": {
       "nombre": "Google Analytics",
       "titulo": "En lo que estoy ahora: Google Analytics",
