@@ -24,9 +24,9 @@
       { "slug": "bash-shell", "nombre": "Bash & Shell" },
       { "slug": "claude-code", "nombre": "Claude Code" },
       { "slug": "git", "nombre": "Git" },
-      { "slug": "google-analytics", "nombre": "Google Analytics" },
       { "slug": "google-cloud", "nombre": "Google Cloud" },
       { "slug": "hojas-de-calculo", "nombre": "Hojas de cálculo" },
+      { "slug": "linux", "nombre": "Linux" },
       { "slug": "portafolio-web", "nombre": "Portafolio web" },
       { "slug": "power-bi", "nombre": "Power BI" },
       { "slug": "python", "nombre": "Python" },
@@ -132,33 +132,6 @@
     }
   },
   "campanas": {
-    "google-analytics": {
-      "nombre": "Google Analytics",
-      "titulo": "En lo que estoy ahora: Google Analytics",
-      "descripcion": "",
-      "botones": [
-        {
-          "id": "campana-ga4-video",
-          "titulo": "Ver el proyecto completo en YouTube",
-          "subtitulo": "Gratis, de principio a fin",
-          "tipo": "externo",
-          "url": "PENDIENTE_URL_VIDEO_O_PLAYLIST",
-          "icono": "playlist",
-          "destacado": true,
-          "activo": true
-        },
-        {
-          "id": "campana-ga4-asesoria",
-          "titulo": "Asesoría full day de Google Analytics",
-          "subtitulo": "4 horas 1 a 1 — escríbeme y lo coordinamos",
-          "tipo": "whatsapp",
-          "mensaje": "Hola Ángel, vengo de tu página de links. Me interesa la asesoría full day de Google Analytics (4 horas).",
-          "icono": "whatsapp",
-          "destacado": false,
-          "activo": true
-        }
-      ]
-    },
     "bigquery": {
       "nombre": "BigQuery",
       "titulo": "En lo que estoy ahora: BigQuery",

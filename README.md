@@ -66,7 +66,7 @@ Y para elegir cuál se muestra:
 "campana_activa": "sql"
 ```
 
-Cambia a `"google-analytics"`, `"bigquery"` o `"fabric"`. La sección se reemplaza entera; las otras dos no se tocan.
+Cambia a `"bigquery"` o `"fabric"`. La sección se reemplaza entera; las otras dos no se tocan.
 
 > **Mientras la campaña esté apagada, el parámetro `campana` que se envía a GA4 va vacío**, aunque `campana_activa` diga `"sql"`. Es a propósito: reportar una campaña que la página no muestra ensuciaría los informes. La única fuente de verdad es lo que se ve en pantalla.
 
