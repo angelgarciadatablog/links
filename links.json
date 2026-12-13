@@ -8,7 +8,7 @@
   ],
   "video": {
     "_nota": "Video arriba de los links (prueba 2026-11-28). youtube_id = lo que va despues de v= en el link. Al abrir la pagina solo carga la miniatura; el reproductor de YouTube carga al tocar play. activo: false lo oculta.",
-    "youtube_id": "oQ1nPp7viGs",
+    "youtube_id": "beEGRN9C0_E",
     "comando": "play ultimo-video",
     "activo": true
   },
